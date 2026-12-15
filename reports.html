@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informes - Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .report-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .report-item:hover {
+            border-color: #4299e1;
+            background-color: #f7fafc;
+        }
+
+        .report-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+        }
+
+        .icon-pdf { background: linear-gradient(135deg, #e53e3e, #c53030); }
+        .icon-excel { background: linear-gradient(135deg, #38a169, #2f855a); }
+        .icon-csv { background: linear-gradient(135deg, #4299e1, #3182ce); }
+
+        .report-info {
+            flex: 1;
+        }
+
+        .report-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .report-meta {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .scheduled-reports {
+            margin-top: 2rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .schedule-info h4 {
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .schedule-info p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active { background-color: #c6f6d5; color: #22543d; }
+        .status-paused { background-color: #fef5e7; color: #744210; }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .report-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i> Analytics Pro
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="analytics.html">Análisis</a></li>
+                    <li><a href="reports.html" class="active">Informes</a></li>
+                    <li><a href="users.html">Usuarios</a></li>
+                    <li><a href="settings.html">Configuración</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Informes</h1>
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Generar informe nuevo
+            </a>
+        </div>
+
+        <div class="reports-grid">
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; color: #2d3748;">Informes recientes</h3>
+                
+                <div class="report-item">
+                    <div class="report-icon icon-pdf">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Informe de ventas mensual</div>
+                        <div class="report-meta">Generado el 15 de enero de 2024 • 2,3 MB</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-icon icon-excel">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Exportación de análisis de usuarios</div>
+                        <div class="report-meta">Generado el 14 de enero de 2024 • 1,8 MB</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-icon icon-csv">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Datos de fuentes de tráfico</div>
+                        <div class="report-meta">Generado el 13 de enero de 2024 • 856 KB</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-small">
+                            <i class="fas fa-share"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; color: #2d3748;">Plantillas de informes</h3>
+                
+                <div class="report-item">
+                    <div class="report-icon icon-pdf">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Rendimiento de ventas</div>
+                        <div class="report-meta">Análisis completo de ventas y tendencias</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-primary btn-small">Generar</button>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-icon icon-excel">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Comportamiento de usuarios</div>
+                        <div class="report-meta">Patrones detallados de interacción de usuarios</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-primary btn-small">Generar</button>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-icon icon-csv">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-title">Análisis de tráfico</div>
+                        <div class="report-meta">Fuentes de tráfico y métricas del sitio web</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-primary btn-small">Generar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scheduled-reports">
+            <h3 style="margin-bottom: 1rem; color: #2d3748;">Informes programados</h3>
+            
+            <div class="schedule-item">
+                <div class="schedule-info">
+                    <h4>Resumen semanal de rendimiento</h4>
+                    <p>Cada lunes a las 9:00 • Próximo: 22 de enero de 2024</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="status-badge status-active">Activo</span>
+                    <button class="btn btn-secondary btn-small">Editar</button>
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="schedule-info">
+                    <h4>Informe mensual de ingresos</h4>
+                    <p>El primer día de cada mes a las 8:00 • Próximo: 1 de febrero de 2024</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="status-badge status-active">Activo</span>
+                    <button class="btn btn-secondary btn-small">Editar</button>
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="schedule-info">
+                    <h4>Revisión trimestral de análisis</h4>
+                    <p>Cada 3 meses • Próxima: 1 de abril de 2024</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="status-badge status-paused">En pausa</span>
+                    <button class="btn btn-secondary btn-small">Editar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.report-actions button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const action = button.innerHTML.includes('download') ? 'download' : 
+                              button.innerHTML.includes('share') ? 'share' : 'generate';
+                
+                button.style.background = '#48bb78';
+                button.style.color = 'white';
+                setTimeout(() => {
+                    button.style.background = '';
+                    button.style.color = '';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
